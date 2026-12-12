@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Hack";
+  src: url(/fonts/Hack.ttf);
+  display: swap;
+}
+
+/* =============================================== CSS Reset ==================================================  */
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Hack';
+}
+html{
+  --input-translate:0ch;
+}
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+body {
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+ol,
+ul {
+  list-style: none;
+}
+blockquote,
+q {
+  quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* =============================================== Themes CSS ==================================================  */
+
+:root {
+  --th-primary: #6127ff;
+  --th-secondary: #dcd6ff;
+  --th-background-paper: #000000;
+
+  --th-text-primary: #ffffff;
+  --th-text-secondary: #c3c8d0;
+}
+html ::-webkit-scrollbar {
+  background: var(--light-body-bg);
+  width: 8px;
+}
+html ::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb-bg);
+  border-radius: 2rem;
+  border: 2px solid var(--light-body-bg);
+}
+[data-theme="nucleus"]:root {
+  --th-primary: #ffa653;
+  --th-secondary: #ffea71;
+  --th-background-paper: #0f1012;
+}
+[data-theme="diamond"]:root {
+  --th-primary: #ff3131;
+  --th-secondary: #eb9a9a;
+  --th-background-paper: #050613;
+}
+[data-theme="electron"]:root {
+  --th-primary: #28abf7;
+  --th-secondary: #a3e2f5;
+
+  --th-background-paper: #060f22;
+}
+[data-theme="ocean"]:root {
+  --th-primary: #23ffff;
+  --th-secondary: #affffb;
+  --th-background-paper: #000000;
+}
+[data-theme="hack"]:root {
+  --th-primary:#06ffac;
+  --th-secondary:hsl(157, 100%, 88%);
+  --th-background-paper: #090a0a;
+}
+
+/* ================================================== Custom CSS ================================================= */
+body {
+  background: var(--th-background-paper);
+  color: var(--th-text-secondary);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--th-text-primary);
+}
+
+div[name="react-console-emulator__inputArea"]{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+div[name="react-console-emulator__inputArea"]::after {
+  content: "";
+  z-index: 100000;
+  background: var(--th-primary);
+  display: inline-block;
+  animation: cursor-blink 0.5s infinite;
+  width: 10px;
+  min-height: 20px;
+  transform:translateX(var(--input-translate));
+  height: 100%;
+}
+@keyframes cursor-blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: float 2s infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

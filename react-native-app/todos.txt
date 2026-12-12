@@ -1,0 +1,4 @@
+border radius : 16
+com.example.myapp
+8,16, 12
+16 spacing is best
